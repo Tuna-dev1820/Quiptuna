@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import general from "../content/site/general.json";
+const waLink = general.whatsDigits ? `https://wa.me/${general.whatsDigits}` : null;
+---
+<BaseLayout title={`${general.companyName} | About`} description={general.tagline}>
+  <h2 class="sectionTitle">What is {general.companyName}?</h2>
+  <div class="card">
+    <p style="margin-top:0;color:var(--muted)">
+      {general.companyName} is an equipment coordination and listings platform. We help clients find machinery faster, and we help owners
+      advertise their equipment clearly (photos, rates, availability).
+    </p>
+    <div class="row">
+      <span class="pill">📞 <strong>{general.phonePrimary}</strong></span>
+      {general.phoneSecondary ? <span class="pill">📞 <strong>{general.phoneSecondary}</strong></span> : null}
+      {waLink ? <a class="pill" href={waLink} target="_blank" rel="noreferrer">💬 <strong>WhatsApp</strong></a> : null}
+    </div>
+  </div>
+
+  <h2 class="sectionTitle">Admin access</h2>
+  <div class="card">
+    <p class="small" style="margin-top:0">
+      Admin panel: <strong>/admin</strong>. After one-time setup in Netlify (Identity + Git Gateway),
+      you can add/edit listings with a form — no coding.
+    </p>
+    <div class="row">
+      <a class="btn" href="/admin/">Open Admin</a>
+      <a class="btn" href="/listings/">Browse Listings</a>
+    </div>
+  </div>
+</BaseLayout>

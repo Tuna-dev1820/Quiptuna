@@ -1,0 +1,53 @@
+---
+import general from "../content/site/general.json";
+const { companyName, tagline, phonePrimary, phoneSecondary, baseTown, whatsDigits } = general;
+const waLink = whatsDigits ? `https://wa.me/${whatsDigits}` : null;
+const title = Astro.props.title ?? `${companyName} | Machinery Listings`;
+const description = Astro.props.description ?? tagline;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#0b1220">
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="navBar">
+        <a class="brand" href="/">
+          <img src="/assets/quiptuna-logo.png" alt="Quiptuna logo" style="height:52px;width:auto" />
+          <div class="brandText">
+            <div class="name">{companyName}</div>
+            <div class="tag">{tagline}</div>
+          </div>
+        </a>
+        <div class="row">
+          <span class="badge">📍 {baseTown || "Botswana"} • 📞 {phonePrimary}{phoneSecondary ? ` / ${phoneSecondary}` : ""}</span>
+          <a class="btn" href="/listings/">Browse Listings</a>
+          {waLink ? <a class="btn whatsapp" href={waLink} target="_blank" rel="noreferrer">WhatsApp</a> : null}
+        </div>
+      </header>
+      <main><slot /></main>
+      <footer class="footer">
+        <div class="row" style="justify-content:space-between">
+          <div>© {new Date().getFullYear()} {companyName}. All rights reserved.</div>
+          <div class="row">
+            <a href="/about/" class="pill"><strong>About</strong></a>
+            <a href="/admin/" class="pill"><strong>Admin</strong></a>
+          </div>
+        </div>
+        <div style="margin-top:10px" class="small">
+          Admin tip: visit <strong>/admin</strong> to add or update machinery listings (requires Netlify Identity).
+        </div>
+      </footer>
+    </div>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </body>
+</html>
